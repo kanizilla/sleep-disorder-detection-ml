@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sleep Disorder Detection</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #e0ecff, #f7f9ff);
+    scroll-behavior: smooth;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url("/static/img/hero-bg.jpg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+/* FORM SECTION WITH BACKGROUND IMAGE */
+#diagnosis {
+    background:
+      linear-gradient(rgba(255,255,255,0.15), rgba(255,255,255,0.15)),
+      url("/static/img/sleep-illustration.jpg") center/cover no-repeat;
+    padding: 90px 0;
+}
+
+
+/* CARD STYLE */
+.card {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+}
+
+.form-control {
+    border-radius: 12px;
+}
+
+small {
+    color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div data-aos="fade-up">
+    <h1><i class="fa-solid fa-bed"></i> Sleep Disorder Detection</h1>
+    <a href="#diagnosis" class="btn btn-success btn-lg mt-3">Get Started</a>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="diagnosis">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<div class="card p-4" data-aos="zoom-in">
+<h3 class="text-center text-primary mb-3">
+<i class="fa-solid fa-stethoscope"></i> Sleep Disorder Diagnosis
+</h3>
+
+<form action="/result" method="post">
+
+<label>Gender</label>
+<select name="Gender" class="form-control" required>
+<option>Male</option>
+<option>Female</option>
+</select><br>
+
+<label>Age</label>
+<input type="number" name="Age" min="18" max="80" class="form-control" required>
+<small>Range: 18–80</small><br>
+
+<label>Occupation</label>
+<select name="Occupation" class="form-control" required>
+<option>Doctor</option>
+<option>Student</option>
+<option>Nurse</option>
+<option>Teacher</option>
+<option>Engineer</option>
+<option>Sales Representative</option>
+<option>Software Engineer</option>
+<option>Lawyer</option>
+<option>Scientist</option>
+<option>Accountant</option>
+</select><br>
+
+<label>Sleep Duration (hrs)</label>
+<input type="number" step="0.1" min="3" max="10" name="Sleep Duration" class="form-control" required>
+<small>Recommended: 7–9 hrs</small><br>
+
+<label>Physical Activity Level</label>
+<input type="number" min="1" max="10" name="Physical Activity Level" class="form-control" required><br>
+
+<label>Stress Level</label>
+<input type="number" min="1" max="10" name="Stress Level" class="form-control" required><br>
+
+<label>Height (cm)</label>
+<input type="number" id="height" class="form-control" oninput="calcBMI()"><br>
+
+<label>Weight (kg)</label>
+<input type="number" id="weight" class="form-control" oninput="calcBMI()"><br>
+
+<label>BMI Category (Auto)</label>
+<select name="BMI Category" id="bmi" class="form-control" required>
+<option>Normal</option>
+<option>Overweight</option>
+<option>Obese</option>
+</select><br>
+
+<label>Heart Rate</label>
+<input type="number" name="Heart Rate" class="form-control" required><br>
+
+<label>Systolic BP</label>
+<input type="number" name="Systolic BP" class="form-control" required><br>
+
+<label>Diastolic BP</label>
+<input type="number" name="Diastolic BP" class="form-control" required><br>
+
+<button class="btn btn-primary w-100 mt-3">Predict Sleep Disorder</button>
+<button type="reset" class="btn btn-secondary w-100 mt-2">Clear Form</button>
+
+</form>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init();
+
+function calcBMI(){
+ let h = document.getElementById("height").value / 100;
+ let w = document.getElementById("weight").value;
+ if(h && w){
+   let bmi = w / (h*h);
+   let cat = "Normal";
+   if(bmi >= 25 && bmi < 30) cat = "Overweight";
+   if(bmi >= 30) cat = "Obese";
+   document.getElementById("bmi").value = cat;
+ }
+}
+</script>
+
+</body>
+</html>
